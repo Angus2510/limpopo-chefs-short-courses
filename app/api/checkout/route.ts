@@ -172,7 +172,9 @@ export async function POST(req: NextRequest) {
             displayName: sanitizedCourseTitle,
             quantity: participantsNumber,
             pricingDetails: { price: Math.round(expectedPrice * 100) },
-            description: `${campus} Campus · ${date}`,
+            description: course.bookingDeadlineLabel
+              ? `${campus} Campus · ${course.bookingDeadlineLabel}: ${date}`
+              : `${campus} Campus · ${date}`,
           },
         ],
         clientReferenceId,

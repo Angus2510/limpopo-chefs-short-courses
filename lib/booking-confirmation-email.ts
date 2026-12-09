@@ -38,7 +38,9 @@ export async function sendBookingConfirmation(booking: BookingConfirmation) {
   const customerName = `${booking.firstName} ${booking.lastName}`.trim();
   const reference = booking.id;
   const course = COURSES.find((item) => item.id === booking.courseId);
-  const dateLabel = course?.bookingDeadline ? "Order deadline" : "Date";
+  const dateLabel = course?.bookingDeadline
+    ? (course.bookingDeadlineLabel ?? "Order deadline")
+    : "Date";
   const quantityLabel = course?.bookingUnit?.plural ?? "Participants";
   const bookingLabel = course?.bookingUnit ? "order" : "booking";
   const formattedDate = formatDate(booking.date);

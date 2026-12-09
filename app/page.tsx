@@ -48,6 +48,41 @@ const CURRENTLY_AVAILABLE_COURSE_IDS = new Set<string>([
   "sushi-class", // Sushi Class - Polokwane
   "sushi-class-mokopane", // Sushi Class - Mokopane
   "keabetswe-india-cookie-fundraiser", // Keabetswe's India cookie fundraiser
+  "chef-for-a-day-2027-jan",
+  "chef-for-a-day-2027-may",
+  "introduction-to-baking-2027-jan",
+  "monthly-cooking-club-2027",
+  "intermediate-baking-2027-feb",
+  "cake-day-2027-feb",
+  "advanced-baking-2027-may",
+  "junior-school-holiday-cooking-2027-mar",
+  "senior-school-holiday-cooking-2027-mar",
+  "canvas-cake-paint-and-sip-2027-apr",
+  "canvas-cake-paint-and-sip-2027-sep",
+  "longtable-dinner-2027-apr-polokwane",
+  "longtable-dinner-2027-apr-mokopane",
+  "longtable-dinner-2027-sep-polokwane",
+  "longtable-dinner-2027-sep-mokopane",
+  "monthly-cooking-club-2027-greece",
+  "monthly-cooking-club-2027-italy",
+  "monthly-cooking-club-2027-thailand",
+  "mothers-day-cupcake-bouquet-2027-may",
+  "fathers-day-beef-wellington-2027-jun",
+  "monthly-cooking-club-2027-india",
+  "monthly-cooking-club-2027-france",
+  "junior-healthy-holiday-cooking-2027-jul",
+  "senior-healthy-holiday-cooking-2027-jul",
+  "monthly-cooking-club-2027-mexico",
+  "barista-croissants-2027-jul-polokwane",
+  "barista-croissants-2027-jul-mokopane",
+  "entrepreneurial-baking-2027-aug",
+  "monthly-cooking-club-2027-germany",
+  "sourdough-course-2027-aug",
+  "monthly-cooking-club-2027-mozambique",
+  "cheesecake-night-2027-oct",
+  "monthly-cooking-club-2027-portugal",
+  "gourmet-filled-cookies-2027-oct",
+  "monthly-cooking-club-2027-china",
 ]);
 
 const CONFIRMED_TIMES: Record<string, string> = {
@@ -61,6 +96,10 @@ const CONFIRMED_TIMES: Record<string, string> = {
   "gourmet-cookies-mokopane": "09:00",
   "sushi-class": "09:00",
   "sushi-class-mokopane": "09:00",
+  "junior-school-holiday-cooking-2027-mar": "08:00–12:00",
+  "senior-school-holiday-cooking-2027-mar": "14:00–18:00",
+  "junior-healthy-holiday-cooking-2027-jul": "08:00–12:00",
+  "senior-healthy-holiday-cooking-2027-jul": "14:00–18:00",
 };
 
 function isCourseAvailable(course: Course) {
@@ -126,14 +165,14 @@ export default function ShortCoursesPage() {
 
   const confirmedCourses = visible.filter(
     (course) =>
-      isCourseAvailable(course) &&
-      (course.availableDates.length > 0 || course.bookingDeadline),
+      course.availableDates.length > 0 ||
+      (isCourseAvailable(course) && course.bookingDeadline),
   );
 
   const tbcCourses = visible.filter(
     (course) =>
-      !isCourseAvailable(course) ||
-      (course.availableDates.length === 0 && !course.bookingDeadline),
+      course.availableDates.length === 0 &&
+      (!course.bookingDeadline || !isCourseAvailable(course)),
   );
 
   const groupedConfirmedByMonth = confirmedCourses.reduce(
@@ -299,7 +338,7 @@ export default function ShortCoursesPage() {
                 return (
                   <Card
                     key={course.id}
-                    className={`relative overflow-hidden flex flex-col group hover:shadow-lg transition-shadow duration-300 ${course.bookingDeadline ? "sm:col-span-2 lg:col-span-2 xl:col-span-2" : ""}`}
+                    className={`relative overflow-hidden flex flex-col group hover:shadow-lg transition-shadow duration-300 ${course.isFundraiser ? "sm:col-span-2 lg:col-span-2 xl:col-span-2" : ""}`}
                     style={{ "--card-spacing": "0px" } as React.CSSProperties}
                   >
                     {!available ? (
@@ -307,7 +346,7 @@ export default function ShortCoursesPage() {
                         Coming Soon
                       </Badge>
                     ) : null}
-                    {course.bookingDeadline ? (
+                    {course.isFundraiser ? (
                       <Badge className="absolute top-3 left-3 z-10 bg-primary text-white border-primary">
                         Student fundraiser
                       </Badge>
@@ -315,7 +354,7 @@ export default function ShortCoursesPage() {
 
                     {/* Gradient image area */}
                     <div
-                      className={`relative ${course.bookingDeadline ? "aspect-[3/2] w-full" : "h-40"} flex items-center justify-center shrink-0 overflow-hidden ${!course.cardImage ? `bg-linear-to-br ${CATEGORY_GRADIENTS[course.category]}` : ""} ${!available ? "saturate-50" : ""}`}
+                      className={`relative ${course.isFundraiser ? "aspect-[3/2] w-full" : "h-40"} flex items-center justify-center shrink-0 overflow-hidden ${!course.cardImage ? `bg-linear-to-br ${CATEGORY_GRADIENTS[course.category]}` : ""} ${!available ? "saturate-50" : ""}`}
                     >
                       {course.cardImage ? (
                         <Image
@@ -339,15 +378,20 @@ export default function ShortCoursesPage() {
                       {course.bookingDeadline ? (
                         <div className="mb-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3">
                           <p className="text-[11px] uppercase tracking-wide text-primary/80 font-semibold">
-                            Fundraiser orders close
+                            {course.bookingDeadlineLabel ??
+                              (course.isFundraiser
+                                ? "Fundraiser orders close"
+                                : "Registration closes")}
                           </p>
                           <p className="mt-1 text-lg font-bold text-primary">
                             {formatDate(course.bookingDeadline)}
                           </p>
-                          <p className="mt-1 text-sm text-muted-foreground">
-                            Six cookie flavours in every box · Collect from
-                            Mokopane or Polokwane campus
-                          </p>
+                          {course.isFundraiser ? (
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              Six cookie flavours in every box · Collect from
+                              Mokopane or Polokwane campus
+                            </p>
+                          ) : null}
                         </div>
                       ) : dateParts ? (
                         <div className="mb-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
@@ -403,7 +447,7 @@ export default function ShortCoursesPage() {
                       <h3 className="font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
                         {course.title}
                       </h3>
-                      {!course.bookingDeadline ? (
+                      {!course.isFundraiser ? (
                         <div className="flex items-center gap-3 text-xs text-muted-foreground mt-1.5">
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3 shrink-0" />
@@ -443,7 +487,7 @@ export default function ShortCoursesPage() {
                           </div>
                         ))}
                       </div>
-                      {course.bookingDeadline ? (
+                      {course.isFundraiser ? (
                         <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                           {course.description}
                         </p>
@@ -465,7 +509,8 @@ export default function ShortCoursesPage() {
                     <div
                       className={`flex items-center justify-between px-4 py-3 mt-3 border-t border-border ${!available ? "opacity-80" : ""}`}
                     >
-                      {section.isTbc ? (
+                      {course.priceConfirmed === false ||
+                      (section.isTbc && course.priceConfirmed === undefined) ? (
                         <p className="text-sm text-muted-foreground">
                           Pricing to be confirmed
                         </p>

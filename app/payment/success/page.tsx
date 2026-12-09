@@ -108,7 +108,7 @@ export default async function PaymentSuccessPage({
                   <Calendar className="w-4 h-4 text-primary shrink-0" />
                   <span className="text-muted-foreground">
                     {bookingCourse?.bookingDeadline
-                      ? "Order deadline:"
+                      ? `${bookingCourse.bookingDeadlineLabel ?? "Order deadline"}:`
                       : "Date:"}
                   </span>
                   <span className="font-medium text-foreground">

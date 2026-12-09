@@ -303,13 +303,15 @@ export function BookingSheet({
             <div>
               <h3 className="text-sm font-semibold text-foreground mb-3">
                 {activeCourse.bookingDeadline
-                  ? "Order deadline"
+                  ? (activeCourse.bookingDeadlineLabel ?? "Order deadline")
                   : "Choose a Date"}
               </h3>
               {activeCourse.bookingDeadline ? (
                 <div className="bg-muted rounded-lg p-4 text-center">
                   <p className="text-sm font-medium text-foreground">
-                    Order by {formatDate(activeCourse.bookingDeadline)}
+                    {activeCourse.bookingDeadlineLabel
+                      ? formatDate(activeCourse.bookingDeadline)
+                      : `Order by ${formatDate(activeCourse.bookingDeadline)}`}
                   </p>
                 </div>
               ) : activeCourse.availableDates.length === 0 ? (

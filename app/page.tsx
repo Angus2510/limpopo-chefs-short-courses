@@ -11,6 +11,7 @@ import { BookingSheet } from "@/components/booking-sheet";
 import {
   COURSES,
   COURSE_DISCLAIMER,
+  COURSE_START_TIMES,
   formatDate,
   formatPrice,
   isCourseClosed,
@@ -84,23 +85,6 @@ const CURRENTLY_AVAILABLE_COURSE_IDS = new Set<string>([
   "gourmet-filled-cookies-2027-oct",
   "monthly-cooking-club-2027-china",
 ]);
-
-const CONFIRMED_TIMES: Record<string, string> = {
-  "cooking-club-aug": "17:30",
-  "cooking-club-sep": "17:30",
-  "cooking-club-oct": "17:30",
-  "cooking-club-nov": "17:30",
-  "macaron-class-polokwane": "09:00",
-  "macaron-class-mokopane": "09:00",
-  "gourmet-cookies": "09:00",
-  "gourmet-cookies-mokopane": "09:00",
-  "sushi-class": "09:00",
-  "sushi-class-mokopane": "09:00",
-  "junior-school-holiday-cooking-2027-mar": "08:00–12:00",
-  "senior-school-holiday-cooking-2027-mar": "14:00–18:00",
-  "junior-healthy-holiday-cooking-2027-jul": "08:00–12:00",
-  "senior-healthy-holiday-cooking-2027-jul": "14:00–18:00",
-};
 
 function isCourseAvailable(course: Course) {
   return CURRENTLY_AVAILABLE_COURSE_IDS.has(course.id);
@@ -229,9 +213,7 @@ export default function ShortCoursesPage() {
               <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
                 Limpopo Chefs Academy
               </p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">
-                Short Courses
-              </p>
+              <p className="text-[10px] text-muted-foreground mt-0.5">Events</p>
             </div>
           </div>
 
@@ -244,7 +226,7 @@ export default function ShortCoursesPage() {
               ← Main Site
             </a>
             <span className="text-primary font-semibold border-b-2 border-primary pb-0.5">
-              Short Courses
+              Events
             </span>
             <a
               href="https://limpopochefs.co.za/contact/"
@@ -272,7 +254,7 @@ export default function ShortCoursesPage() {
       <section className="w-full bg-white border-b border-border">
         <div className="relative w-full h-52.5 sm:h-75 md:h-95 lg:h-115 overflow-hidden">
           <Image
-            src="/banner.png"
+            src="/events.png"
             alt="Limpopo Chefs Academy campaign banner"
             fill
             priority
@@ -300,7 +282,7 @@ export default function ShortCoursesPage() {
                   !course.bookingDeadline && !section.isTbc && nextDate
                     ? getDateParts(nextDate)
                     : null;
-                const timeLabel = CONFIRMED_TIMES[course.id];
+                const timeLabel = COURSE_START_TIMES[course.id];
                 const courseAvailability = availability[course.id];
                 const choiceTimeText = course.bookingChoices
                   ?.filter((choice) => choice.timeLabel)
@@ -386,6 +368,11 @@ export default function ShortCoursesPage() {
                           <p className="mt-1 text-lg font-bold text-primary">
                             {formatDate(course.bookingDeadline)}
                           </p>
+                          {timeLabel ? (
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              Classes start at {timeLabel}
+                            </p>
+                          ) : null}
                           {course.isFundraiser ? (
                             <p className="mt-1 text-sm text-muted-foreground">
                               Six cookie flavours in every box · Collect from

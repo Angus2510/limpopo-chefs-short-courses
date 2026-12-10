@@ -34,3 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### Course reminder emails
+
+Vercel runs the daily reminder job at 06:00 UTC (08:00 South Africa time). It emails customers with paid bookings for the following date in South Africa. Configure `CRON_SECRET` in the Vercel project's Production environment and redeploy; the job also uses `RESEND_API_KEY` and `RESEND_FROM_EMAIL`.

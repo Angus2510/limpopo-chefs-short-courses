@@ -139,7 +139,11 @@ export async function POST(req: NextRequest) {
     );
     const requestReferenceId = randomUUID();
     const clientReferenceId = `${normalizedEmail}:${requestReferenceId}`;
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+    const baseUrl =
+      process.env.NODE_ENV === "production" &&
+      process.env.VERCEL_ENV !== "preview"
+        ? "https://bookings.limpopochefs.co.za"
+        : (process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000");
 
     // Create Yoco Checkout session (server-side only — secret key never leaves the server)
     const yocoRes = await fetch("https://payments.yoco.com/api/checkouts", {

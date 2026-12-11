@@ -68,6 +68,7 @@ const CURRENTLY_AVAILABLE_COURSE_IDS = new Set<string>([
   "monthly-cooking-club-2027-italy",
   "monthly-cooking-club-2027-thailand",
   "mothers-day-cupcake-bouquet-2027-may",
+  "food-photography-2027-jun",
   "fathers-day-beef-wellington-2027-jun",
   "monthly-cooking-club-2027-india",
   "monthly-cooking-club-2027-france",
@@ -88,6 +89,10 @@ const CURRENTLY_AVAILABLE_COURSE_IDS = new Set<string>([
 
 function isCourseAvailable(course: Course) {
   return CURRENTLY_AVAILABLE_COURSE_IDS.has(course.id);
+}
+
+function getCourseSortDate(course: Course) {
+  return [...course.availableDates].sort()[0] ?? course.bookingDeadline;
 }
 
 function getMonthLabel(dateStr: string) {
@@ -147,11 +152,13 @@ export default function ShortCoursesPage() {
 
   const visible = COURSES.filter((course) => !isCourseClosed(course));
 
-  const confirmedCourses = visible.filter(
-    (course) =>
-      course.availableDates.length > 0 ||
-      (isCourseAvailable(course) && course.bookingDeadline),
-  );
+  const confirmedCourses = visible
+    .filter(
+      (course) =>
+        course.availableDates.length > 0 ||
+        (isCourseAvailable(course) && course.bookingDeadline),
+    )
+    .sort((a, b) => getCourseSortDate(a)!.localeCompare(getCourseSortDate(b)!));
 
   const tbcCourses = visible.filter(
     (course) =>
@@ -161,8 +168,7 @@ export default function ShortCoursesPage() {
 
   const groupedConfirmedByMonth = confirmedCourses.reduce(
     (acc, course) => {
-      const firstDate =
-        [...course.availableDates].sort()[0] ?? course.bookingDeadline!;
+      const firstDate = getCourseSortDate(course)!;
       const key = firstDate.slice(0, 7);
       const label = getMonthLabel(firstDate);
 
@@ -254,7 +260,7 @@ export default function ShortCoursesPage() {
       <section className="w-full bg-white border-b border-border">
         <div className="relative w-full h-52.5 sm:h-75 md:h-95 lg:h-115 overflow-hidden">
           <Image
-            src="/events.png"
+            src="/events1.png"
             alt="Limpopo Chefs Academy campaign banner"
             fill
             priority

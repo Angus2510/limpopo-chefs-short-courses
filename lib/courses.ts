@@ -677,7 +677,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027",
-    title: "2027 Monthly Cooking Club: Around the World",
+    title: "Monthly Class: Around the World",
     category: "World Cuisine",
     description:
       "Explore the world, one dish at a time! Join our 2027 Cooking Club and discover flavours, techniques and cuisines from around the globe through 10 hands-on cooking classes. Book individual classes for R350 each as their dates are announced, or become a full Cooking Club member for R3,000 and enjoy access to all 10 classes, a saving of R500, an exclusive Cooking Club apron, a membership certificate and your own membership card. The full membership offer is available until 10 February 2027. The Italy class is scheduled for 17 February, Greece for 17 March, Thailand for 21 April, France for 19 May, India for 23 June, Mexico for 21 July, Germany for 18 August, Mozambique for 15 September, Portugal for 20 October and China for 17 November 2027. All classes start at 17:30.",
@@ -695,7 +695,7 @@ export const COURSES: Course[] = [
       "Cooking Club membership card",
     ],
     emoji: "🍲",
-    cardImage: "/2027 monthly short course all 10x Website Course Image.png",
+    cardImage: "/full-member.png",
     campuses: ["Mokopane", "Polokwane"],
   },
   {
@@ -893,7 +893,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027-greece",
-    title: "2027 Monthly Cooking Club: Greece – Moussaka",
+    title: "Monthly Class: Greece – Moussaka",
     category: "World Cuisine",
     description:
       "Our next stop is Greece! Join Limpopo Chefs Academy for a hands-on cooking class and learn to make moussaka, a Greek favourite with layers of tender aubergine, rich meat sauce and creamy béchamel. Come hungry, roll up your sleeves and learn a comforting dish you’ll want to make again at home. Book your spot and cook your way to Greece!",
@@ -908,7 +908,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027-italy",
-    title: "2027 Monthly Cooking Club: Italy – Gnocchi",
+    title: "Monthly Class: Italy – Gnocchi",
     category: "World Cuisine",
     description:
       "First stop, Italy! Join us at Limpopo Chefs Academy for a hands-on gnocchi class and learn to make soft, pillowy gnocchi from scratch. You’ll roll, cut and shape your own little dumplings before sitting down to enjoy what you’ve made. Bring a friend or come solo and share a little taste of Italy with us. Book your spot and let’s make gnocchi!",
@@ -924,7 +924,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027-thailand",
-    title: "2027 Monthly Cooking Club: Thailand – Chicken Satay",
+    title: "Monthly Class: Thailand – Chicken Satay",
     category: "World Cuisine",
     description:
       "Next stop, Thailand! Join us at Limpopo Chefs Academy for a hands-on cooking class where you’ll make flavour-packed chicken satay and crispy spring rolls. Bring a friend or come solo and enjoy a taste of Thailand with fellow food lovers. Book your spot and come cook with us!",
@@ -947,10 +947,7 @@ export const COURSES: Course[] = [
     price: 500,
     availableDates: ["2027-05-08"],
     instructor: "Limpopo Chefs Academy Chefs",
-    includes: [
-      "Pipe buttercream flowers",
-      "Arrange cupcakes into a bouquet",
-    ],
+    includes: ["Pipe buttercream flowers", "Arrange cupcakes into a bouquet"],
     emoji: "🧁",
     cardImage: "/2027 Mothersday cupcake bouquet May Website Course Image.png",
     campuses: ["Mokopane", "Polokwane"],
@@ -962,8 +959,8 @@ export const COURSES: Course[] = [
     description:
       "Make your food look as good as it tastes! Join Limpopo Chefs Academy for a fun, one-day class and learn how to use natural light, find your best angles and style a plate for mouth-watering photos. Bring your phone and get ready to shoot! Book your spot today.",
     duration: "1 Day",
-    price: 0,
-    priceConfirmed: false,
+    price: 1500,
+    priceConfirmed: true,
     availableDates: ["2027-06-12"],
     instructor: "Limpopo Chefs Academy Chefs",
     includes: [
@@ -991,7 +988,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027-india",
-    title: "2027 Monthly Cooking Club: India – Butter Chicken",
+    title: "Monthly Class: India – Butter Chicken",
     category: "World Cuisine",
     description:
       "Our next stop is India! Join us at Limpopo Chefs Academy for a hands-on cooking class where you’ll make creamy butter chicken and soft, garlicky naan to scoop up every last bit of that rich, spiced sauce. Bring a friend or come solo and share a delicious evening in the kitchen. Book your spot and cook with us!",
@@ -1006,7 +1003,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027-france",
-    title: "2027 Monthly Cooking Club: France – Coq au Vin",
+    title: "Monthly Class: France – Coq au Vin",
     category: "World Cuisine",
     description:
       "Step into a French bistro for the day at Limpopo Chefs Academy! Discover the secrets behind Coq au Vin, a comforting French classic with tender chicken, earthy mushrooms and a rich red wine sauce. Cook alongside our chef as you explore what gives this dish its deep flavour and see how it all comes together. Book your spot and join us for a taste of France!",
@@ -1056,13 +1053,12 @@ export const COURSES: Course[] = [
       "Healthy eating and practical cooking skills",
     ],
     emoji: "🍲",
-    cardImage:
-      "/2027 July healthy cooking club snr Website Course Image .png",
+    cardImage: "/2027 July healthy cooking club snr Website Course Image .png",
     campuses: ["Mokopane", "Polokwane"],
   },
   {
     id: "monthly-cooking-club-2027-mexico",
-    title: "2027 Monthly Cooking Club: Mexico – Soft-Shell Tacos",
+    title: "Monthly Class: Mexico – Soft-Shell Tacos",
     category: "World Cuisine",
     description:
       "Get ready for a fiesta of flavours! Join Limpopo Chefs Academy as we take your taste buds on a journey to Mexico, where you’ll discover the art of creating delicious soft-shell tacos packed with vibrant flavours and mouth-watering fillings. Bring a friend, unleash your inner chef and enjoy a fun-filled culinary experience bursting with Mexican flair. Book your spot and let the fiesta begin!",
@@ -1122,13 +1118,12 @@ export const COURSES: Course[] = [
       "Develop baking skills and business confidence",
     ],
     emoji: "🥐",
-    cardImage:
-      "/2027 4 week entrepreneurial baking Website Course Image .png",
+    cardImage: "/2027 4 week entrepreneurial baking Website Course Image .png",
     campuses: ["Mokopane", "Polokwane"],
   },
   {
     id: "monthly-cooking-club-2027-germany",
-    title: "2027 Monthly Cooking Club: Germany – Schnitzel",
+    title: "Monthly Class: Germany – Schnitzel",
     category: "World Cuisine",
     description:
       "Next stop, Germany! Join Limpopo Chefs Academy for a delicious culinary adventure as we explore the art of making golden, crispy schnitzel. Discover traditional flavours, learn exciting cooking techniques and enjoy a fun, hands-on experience filled with good food and great company. Bring your appetite, grab your apron and book your spot for a taste of Germany!",
@@ -1161,7 +1156,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027-mozambique",
-    title: "2027 Monthly Cooking Club: Mozambique – Peri-Peri Chicken",
+    title: "Monthly Class: Mozambique – Peri-Peri Chicken",
     category: "World Cuisine",
     description:
       "Turn up the heat and discover the vibrant flavours of Mozambique at Limpopo Chefs Academy! Join us for an exciting culinary adventure as we explore the secrets behind juicy, fiery peri-peri chicken paired with delicious savoury rice. Come hungry, get creative and enjoy a cooking experience filled with bold flavours, fun and a taste of coastal Africa. Book your spot and let the adventure begin!",
@@ -1195,7 +1190,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027-portugal",
-    title: "2027 Monthly Cooking Club: Portugal – Pastéis de Nata",
+    title: "Monthly Class: Portugal – Pastéis de Nata",
     category: "World Cuisine",
     description:
       "Next stop, Portugal! Indulge in the irresistible flavours of traditional Portuguese custard tarts (Pastéis de Nata), with their golden, flaky pastry and deliciously creamy custard filling. Join us at Limpopo Chefs Academy for a fun, hands-on baking experience as you discover the secrets behind this iconic Portuguese treat. Whether you’re a passionate baker or simply looking for a sweet adventure, this class is for you! Book your spot and enjoy a little taste of Portugal!",
@@ -1228,7 +1223,7 @@ export const COURSES: Course[] = [
   },
   {
     id: "monthly-cooking-club-2027-china",
-    title: "2027 Monthly Cooking Club: China – Sweet and Sour Chicken",
+    title: "Monthly Class: China – Sweet and Sour Chicken",
     category: "World Cuisine",
     description:
       "Next stop, China! Discover the perfect balance of sweet, tangy and savoury flavours as you learn to create delicious Sweet and Sour Chicken. Join us at Limpopo Chefs Academy for a fun, hands-on cooking experience filled with bold flavours, new skills and great company. Book your spot and let your taste buds travel to China!",
